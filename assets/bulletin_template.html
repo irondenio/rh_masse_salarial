@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            margin-bottom: 10px;
+        }
+        .header h2 {
+            margin: 0;
+        }
+        .bloc {
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 4px;
+            text-align: right;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        .left {
+            text-align: left;
+        }
+        .total {
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 20px;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h2>{{ entreprise.nom }}</h2>
+    <p>{{ entreprise.adresse }}</p>
+    <p><strong>BULLETIN DE PAIE – {{ periode }}</strong></p>
+</div>
+
+<div class="bloc">
+    <table>
+        <tr>
+            <td class="left"><strong>Matricule</strong></td><td>{{ employe.matricule }}</td>
+            <td class="left"><strong>Nom</strong></td><td>{{ employe.nom }} {{ employe.prenom }}</td>
+        </tr>
+        <tr>
+            <td class="left"><strong>Département</strong></td><td>{{ employe.departement }}</td>
+            <td class="left"><strong>Poste</strong></td><td>{{ employe.poste }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="bloc">
+    <table>
+        <tr>
+            <th class="left">Éléments de rémunération</th>
+            <th>Montant (FCFA)</th>
+        </tr>
+        <tr>
+            <td class="left">Salaire de base</td>
+            <td>{{ paie.salaire_base }}</td>
+        </tr>
+        <tr>
+            <td class="left">Primes</td>
+            <td>{{ paie.primes }}</td>
+        </tr>
+        <tr class="total">
+            <td class="left">Salaire Brut</td>
+            <td>{{ paie.salaire_brut }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="bloc">
+    <table>
+        <tr>
+            <th class="left">Retenues</th>
+            <th>Montant</th>
+        </tr>
+        <tr><td class="left">CNPS salarié</td><td>{{ paie.cnps_salarie }}</td></tr>
+        <tr><td class="left">IRPP</td><td>{{ paie.irpp }}</td></tr>
+        <tr><td class="left">CCF</td><td>{{ paie.ccf }}</td></tr>
+        <tr><td class="left">TDL</td><td>{{ paie.tdl }}</td></tr>
+        <tr class="total">
+            <td class="left">Total retenues</td>
+            <td>{{ paie.total_retenues }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="bloc">
+    <table>
+        <tr class="total">
+            <td class="left">NET À PAYER</td>
+            <td>{{ paie.net_a_payer }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="footer">
+    <p>Ce bulletin est généré automatiquement par le SIRH.</p>
+</div>
+
+</body>
+</html>
